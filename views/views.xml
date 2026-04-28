@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_profesor_tree" model="ir.ui.view">
+        <field name="name">prueba.profesor.tree</field>
+        <field name="model">prueba.profesor</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="dni"/>
+                <field name="email"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_profesor_form" model="ir.ui.view">
+        <field name="name">prueba.profesor.form</field>
+        <field name="model">prueba.profesor</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="dni"/>
+                        <field name="email"/>
+                    </group>
+                    <notebook>
+                        <page string="Asignaturas" name="asignaturas">
+                            <field name="asignatura_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_profesor_search" model="ir.ui.view">
+        <field name="name">prueba.profesor.search</field>
+        <field name="model">prueba.profesor</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="dni"/>
+                <filter name="filter_con_email" string="Con Email" domain="[('email', '!=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_asignatura_form" model="ir.ui.view">
+        <field name="name">prueba.asignatura.form</field>
+        <field name="model">prueba.asignatura</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="codigo"/>
+                        <field name="profesor_id"/>
+                    </group>
+                    <notebook>
+                        <page string="Alumnos Matriculados">
+                            <field name="alumno_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_partner_form_escuela" model="ir.ui.view">
+        <field name="name">res.partner.form.escuela</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="es_alumno"/>
+                <field name="num_expediente" invisible="not es_alumno"/>
+                
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_escuela_alumnos" model="ir.actions.act_window">
+        <field name="name">Alumnos</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('es_alumno', '=', True)]</field>
+        <field name="context">{'default_es_alumno': True}</field>
+    </record>
+
+    <record id="action_escuela_profesor" model="ir.actions.act_window">
+        <field name="name">Profesores</field>
+        <field name="res_model">prueba.profesor</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_escuela_asignatura" model="ir.actions.act_window">
+        <field name="name">Asignaturas</field>
+        <field name="res_model">prueba.asignatura</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <menuitem id="menu_escuela_root" name="Escuela" sequence="10"/>
+    
+    <menuitem id="menu_escuela_profesores" 
+              name="Profesores" 
+              parent="menu_escuela_root" 
+              action="action_escuela_profesor" 
+              sequence="10"/>
+
+    <menuitem id="menu_escuela_asignaturas" 
+              name="Asignaturas" 
+              parent="menu_escuela_root" 
+              action="action_escuela_asignatura" 
+              sequence="20"/>
+
+    <menuitem id="menu_escuela_alumnos" 
+              name="Alumnos" 
+              parent="menu_escuela_root" 
+              action="action_escuela_alumnos" 
+              sequence="30"/>
+</odoo>

@@ -1,0 +1,28 @@
+<odoo>
+    <record id="action_report_profesor" model="ir.actions.report">
+        <field name="name">Ficha del Profesor</field>
+        <field name="model">prueba.profesor</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">prueba.report_profesor_template</field>
+        <field name="binding_model_id" ref="model_prueba_profesor"/>
+    </record>
+
+    <template id="report_profesor_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Profesor: <span t-field="o.name"/></h2>
+                        <p>DNI: <span t-field="o.dni"/></p>
+                        <h3>Asignaturas:</h3>
+                        <ul>
+                            <li t-foreach="o.asignatura_ids" t-as="a">
+                                <span t-field="a.name"/> (Código: <span t-field="a.codigo"/>)
+                            </li>
+                        </ul>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

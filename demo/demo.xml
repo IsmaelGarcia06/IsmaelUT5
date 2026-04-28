@@ -1,0 +1,14 @@
+<odoo>
+    <data>
+        <record id="demo_profesor_1" model="prueba.profesor">
+            <field name="name">Juan Pérez</field>
+            <field name="dni">12345678A</field>
+            <field name="email">juan@escuela.com</field>
+        </record>
+
+        <record id="demo_asignatura_1" model="prueba.asignatura">
+            <field name="name">Matemáticas</field>
+            <field name="profesor_id" ref="demo_profesor_1"/>
+        </record>
+    </data>
+</odoo>
